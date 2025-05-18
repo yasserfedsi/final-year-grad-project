@@ -179,12 +179,28 @@ function setupFormValidations() {
           signinEmailValidation.input.value,
           signinPasswordValidation.input.value
         )
-          .then(() => {
-            alert("Sign in successful!");
-            window.location.href = "/test";
+          .then((userCredential) => {
+            return userCredential.user;
           })
-          .catch((error) => {
-            alert("Login failed: " + error.message);
+          .then(() => {
+            return fetch("/verify_token", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({ idToken }),
+            });
+          })
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.status === "success") {
+              window.location.href = "/camera";
+            } else {
+              alert("Token verification failed");
+            }
+          })
+          .catch((err) => {
+            alert("Login failed: " + err.message);
           });
       }
     });
