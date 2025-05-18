@@ -11,8 +11,6 @@ A modern authentication interface built using HTML, CSS, and Flask, integrated w
 * Getting Started
 * Firebase Setup
 * Environment Variables
-* License
-* Contributing
 
 ## Introduction
 
@@ -37,15 +35,18 @@ This project aims to provide a lightweight and modular authentication interface 
 ```
 flask-project/
 ├── static/
-│   └── css/
+│   └── CSS/
 │       └── style.css           # Custom styles
+|   └── JS/
+|       └── config/
+|           └── firebase.config.js
+|       └── index.js
 ├── templates/
-│   ├── login.html              # Login page
-│   └── signup.html             # Signup page
-├── firebase_config.js          # Firebase configuration file
+│   ├── index.html              # Login/Register page
 ├── app.py                      # Flask application
 ├── .env                        # Environment variables (optional)
 └── README.md                   # Project documentation
+└── requirements.txt            # All python libraries
 ```
 
 ## Getting Started
@@ -61,14 +62,14 @@ flask-project/
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/yourusername/firebase-auth-flask-ui.git
-cd firebase-auth-flask-ui
+git clone https://github.com/yasserfedsi/flask-project.git
+cd flask-project
 ```
 
 2. Install dependencies:
 
 ```bash
-pip install flask
+pip install -r requirements.txt
 ```
 
 3. Configure Firebase:
@@ -76,18 +77,16 @@ pip install flask
 * Create a Firebase project at [https://console.firebase.google.com/](https://console.firebase.google.com/)
 * Enable Email/Password authentication
 * Generate Web App credentials
-* Add your Firebase config to `firebase_config.js`
+* Add your Firebase config to `.env`
 
 ```javascript
-const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "SENDER_ID",
-  appId: "APP_ID"
-};
-firebase.initializeApp(firebaseConfig);
+export async function loadFirebaseConfig() {
+  const response = await fetch("/firebase-config"); // Handling the request from Flask server
+  if (!response.ok) {
+    throw new Error("Failed to load Firebase config");
+  }
+  return await response.json();
+}
 ```
 
 4. Run the application:
@@ -116,12 +115,6 @@ FIREBASE_PROJECT_ID=your_project_id
 FIREBASE_STORAGE_BUCKET=your_project_id.appspot.com
 FIREBASE_MESSAGING_SENDER_ID=your_sender_id
 FIREBASE_APP_ID=your_app_id
-```
-
-You can then access these variables in your Flask app using the `python-dotenv` package:
-
-```bash
-pip install python-dotenv
 ```
 
 Example usage in `app.py`:
