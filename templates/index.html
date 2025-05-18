@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/CSS/style.css">
+    <title>Login Page</title>
+</head>
+<body>
+<div class="container" id="container">
+    <!-- Signup Form -->
+    <div class="form-container signup-container">
+        <form id="signupForm">
+            <h1>Create Account</h1>
+            <span>or use your email for registration</span>
+            <div class="infield">
+                <input type="text" id="signupName" placeholder="Name" required>
+                <label></label>
+                <div class="error" id="signupNameError">Name must be at least 2 characters</div>
+            </div>
+            <div class="infield">
+                <input type="email" id="signupEmail" placeholder="Email" required>
+                <label></label>
+                <div class="error" id="signupEmailError">Please enter a valid email</div>
+            </div>
+            <div class="infield">
+                <input type="password" id="signupPassword" placeholder="Password" required>
+                <label></label>
+                <div class="error" id="signupPasswordError">Password must be at least 6 characters with a number and special character</div>
+            </div>
+            <button type="submit">Sign Up</button>
+        </form>
+    </div>
+
+    <!-- Sign In Form -->
+    <div class="form-container signin-container">
+        <form id="signinForm">
+            <h1>Sign in</h1>
+            <span>or use your account</span>
+            <div class="infield">
+                <input type="email" id="signinEmail" placeholder="Email" required>
+                <label></label>
+                <div class="error" id="signinEmailError">Please enter a valid email</div>
+            </div>
+            <div class="infield">
+                <input type="password" id="signinPassword" placeholder="Password" required>
+                <label></label>
+                <div class="error" id="signinPasswordError">Password is required</div>
+            </div>
+            <a href="#" class="forgot">Forgot your password?</a>
+            <button type="submit">Sign In</button>
+        </form>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay-container">
+        <div class="overlay">
+            <div class="overlay-panel overlay-left">
+                <h1>Welcome Back!</h1>
+                <p>To keep connected with us please login with your personal info</p>
+                <button class="ghost" id="signIn">Sign In</button>
+            </div>
+            <div class="overlay-panel overlay-right">
+                <h1>Hello, Friend!</h1>
+                <p>Enter your personal details and start journey with us</p>
+                <button class="ghost" id="signUp">Sign Up</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="module" src="../static/JS/index.js"></script>
+</body>
+</html>
