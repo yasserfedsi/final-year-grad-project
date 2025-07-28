@@ -60,7 +60,7 @@ def tourner_gauche():
         GPIO.output(IN4, GPIO.HIGH)
 
 # ========== FLASK SETUP ==========
-app = Flask(_name_)
+app = Flask(__name__)
 
 # Capture vidéo avec OpenCV
 cap = cv2.VideoCapture(0)
@@ -74,13 +74,43 @@ net = jetson_inference.detectNet("ssd-mobilenet-v2", threshold=0.5)
 @app.route('/')
 def index():
     return '''
-    <html>
-        <body>
-            <h1>Flux Vidéo avec Détection AI</h1>
-            <img src="/video_feed" width="100%">
-        </body>
+    <!DOCTYPE html>
+    <html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <title>Flux Vidéo avec Détection AI</title>
+        <style>
+            body {
+                margin: 0;
+                padding: 0;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                background-color: #f0f2f5;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            h1 {
+                margin-top: 40px;
+                color: #333;
+                font-size: 2.5em;
+                text-align: center;
+            }
+
+            img {
+                margin: 30px auto;
+                max-width: 90%;
+                border-radius: 12px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Flux Vidéo avec Détection AI</h1>
+        <img src="/video_feed" alt="Flux vidéo en direct avec AI">
+    </body>
     </html>
-    '''
+'''
 
 @app.route('/video_feed')
 def video_feed():
@@ -184,7 +214,7 @@ def shutdown(signal, frame):
 signal.signal(signal.SIGINT, shutdown)
 
 # ========== LANCEMENT ==========
-if _name_ == '_main_':
+if __name__ == '__main__':
     # Démarrage du thread autonome
     threading.Thread(target=loop_square_forever).start()
 

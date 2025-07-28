@@ -180,27 +180,36 @@ function setupFormValidations() {
           signinPasswordValidation.input.value
         )
           .then((userCredential) => {
-            return userCredential.user;
+            // ✅ Get Firebase ID token
+            return userCredential.user.getIdToken();
           })
-          .then(() => {
+          .then((idToken) => {
+            // ✅ Send ID token to Flask for session verification
             return fetch("/verify_token", {
               method: "POST",
               headers: {
                 "Content-Type": "application/json",
               },
-              body: JSON.stringify({ idToken }),
+              body: JSON.stringify({ idToken: idToken }),
             });
           })
-          .then((res) => res.json())
+          .then(async (response) =>{
+            const data = await response.json();
+            if (!response.ok) {
+              throw new Error(data.error || "Token verification failed");
+            }
+            return data;
+          })
           .then((data) => {
             if (data.status === "success") {
-              window.location.href = "/camera";
+              // ✅ Redirect to protected page after backend verifies token
+              window.location.href = "/test"; // or "/video_feed"
             } else {
-              alert("Token verification failed");
+              alert("Login failed: Token verification failed.");
             }
           })
-          .catch((err) => {
-            alert("Login failed: " + err.message);
+          .catch((error) => {
+            alert("Login failed: " + error.message);
           });
       }
     });

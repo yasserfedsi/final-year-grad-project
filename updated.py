@@ -24,7 +24,7 @@ import numpy as np
 load_dotenv()
 
 app = Flask(__name__)
-app.secret_key = os.getenv("FLASK_SECRET_KEY")
+app.secret_key = "fcdaed89e02a09484aec3733eaa048d50aac7fd59d21096a99a0ee96d56cb0e1"
 
 # Firebase Admin
 cred = credentials.Certificate("serviceAccountKey.json")
@@ -52,18 +52,20 @@ net = jetson_inference.detectNet("ssd-mobilenet-v2", threshold=0.5)
 @app.route("/firebase-config")
 def firebase_config():
     config = {
-        "apiKey": os.getenv("FIREBASE_API_KEY"),
-        "authDomain": os.getenv("FIREBASE_AUTH_DOMAIN"),
-        "projectId": os.getenv("FIREBASE_PROJECT_ID"),
-        "storageBucket": os.getenv("FIREBASE_STORAGE_BUCKET"),
-        "messagingSenderId": os.getenv("FIREBASE_MESSAGING_SENDER_ID"),
-        "appId": os.getenv("FIREBASE_APP_ID"),
+        "apiKey": "AIzaSyAT7pkfovRIcPjt-LTarmTJ6P5E4_Bx99c",
+        "authDomain": "pfe-master2-3a254.firebaseapp.com",
+        "projectId": "pfe-master2-3a254",
+        "storageBucket": "pfe-master2-3a254.firebasestorage.app",
+        "messagingSenderId": "787519468161",
+        "appId": "1:787519468161:web:7e2a9a9b0d3e6947489380",
     }
     return jsonify(config)
+
 
 @app.route("/")
 def index():
     return render_template("index.html")
+
 
 @app.route("/verify_token", methods=["POST"])
 def verify_token():
@@ -77,11 +79,13 @@ def verify_token():
     except Exception as e:
         return jsonify({"error": str(e)}), 401
 
+
 @app.route("/camera")
 def camera():
     if "user" not in session:
         return redirect(url_for("index"))
     return render_template("camera.html")
+
 
 @app.route("/video_feed")
 def video_feed():
@@ -91,10 +95,12 @@ def video_feed():
         generate_frames(), mimetype="multipart/x-mixed-replace; boundary=frame"
     )
 
+
 @app.route("/logout")
 def logout():
     session.clear()
     return redirect(url_for("index"))
+
 
 # ========== VIDEO STREAMING ==========
 def generate_frames():
@@ -128,6 +134,7 @@ def generate_frames():
             + buffer.tobytes()
             + b"\r\n\r\n"
         )
+
 
 # ========== START ==========
 if __name__ == "__main__":
