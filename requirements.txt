@@ -1,0 +1,7 @@
+Flask>=2.0.0
+firebase-admin>=6.0.0
+python-dotenv>=1.0.0
+opencv-python>=4.8.0.76
+jetson-inference  # installed via JetPack, not PyPI
+jetson-utils      # installed via JetPack, not PyPI
+numpy>=1.23.0
