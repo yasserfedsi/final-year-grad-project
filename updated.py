@@ -24,7 +24,7 @@ import numpy as np
 load_dotenv()
 
 app = Flask(__name__)
-app.secret_key = "fcdaed89e02a09484aec3733eaa048d50aac7fd59d21096a99a0ee96d56cb0e1"
+app.secret_key = os.getenv("FLASK_SECRET_KEY")
 
 # Firebase Admin
 cred = credentials.Certificate("serviceAccountKey.json")
@@ -48,16 +48,17 @@ if not cap.isOpened():
 
 net = jetson_inference.detectNet("ssd-mobilenet-v2", threshold=0.5)
 
+
 # ========== ROUTES ==========
 @app.route("/firebase-config")
 def firebase_config():
     config = {
-        "apiKey": "AIzaSyAT7pkfovRIcPjt-LTarmTJ6P5E4_Bx99c",
-        "authDomain": "pfe-master2-3a254.firebaseapp.com",
-        "projectId": "pfe-master2-3a254",
-        "storageBucket": "pfe-master2-3a254.firebasestorage.app",
-        "messagingSenderId": "787519468161",
-        "appId": "1:787519468161:web:7e2a9a9b0d3e6947489380",
+        "apiKey": os.getenv("FIREBASE_API_KEY"),
+        "authDomain": os.getenv("FIREBASE_AUTH_DOMAIN"),
+        "projectId": os.getenv("FIREBASE_PROJECT_ID"),
+        "storageBucket": os.getenv("FIREBASE_STORAGE_BUCKET"),
+        "messagingSenderId": os.getenv("FIREBASE_MESSAGING_SENDER_ID"),
+        "appId": os.getenv("FIREBASE_APP_ID"),
     }
     return jsonify(config)
 
